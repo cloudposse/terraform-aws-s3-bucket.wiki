@@ -1,1 +1,1 @@
-Welcome to the terraform-aws-s3-bucket wiki!
+- [Upgrading AWS Provider version 3.x to 4.x](https://github.com/cloudposse/terraform-aws-s3-bucket/wiki/Upgrading-to-v0.48.0-and-AWS-provider-version-4.x)
