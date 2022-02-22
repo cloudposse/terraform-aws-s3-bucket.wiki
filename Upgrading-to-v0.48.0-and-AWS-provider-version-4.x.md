@@ -8,7 +8,7 @@ The [officially recommended way](https://registry.terraform.io/providers/hashico
 
 - Run `terraform output` to get the `id` of your S3 bucket
 ```
-$ tf output | grep bucket_id
+$ terraform output | grep bucket_id
 bucket_id = "eg-my-bucket"
 ```
 
