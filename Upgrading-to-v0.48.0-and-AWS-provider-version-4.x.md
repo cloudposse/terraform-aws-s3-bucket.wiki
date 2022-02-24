@@ -2,7 +2,7 @@ With the 0.48.0 release of `terraform-aws-s3-bucket`, we drop support for AWS pr
 
 Full documentation of the changes made and actions needed to upgrade from AWS Provider v3 to v4 are [here](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/version-4-upgrade#s3-bucket-refactor). We summarize briefly here.
 
-Several settings that used to be part of the `aws_s3_bucket` resource have now been broken out into their own Terraform resources. As such, after upgrading to this module, you will probably see Terraform trying to create several new resources. In general, Terraform and/or AWS recommends that rather than creating these resources, you import them. In our _limited_ testing, we have observed is that if you `terraform apply` your current configuration, then upgrade this `terraform-aws-s3-bucket` version and AWS provider version without changing anything else, and the run `terraform apply` again, the created resources will take over for the old settings without the need for importing them. Of course, this probably means the old settings will be deleted and re-created, and you will need to decide if that is acceptable. 
+Several settings that used to be part of the `aws_s3_bucket` resource have now been broken out into their own Terraform resources. As such, after upgrading to this module, you will probably see Terraform trying to create several new resources. In general, Terraform and/or AWS recommends that rather than allowing Terraform to create these resources, you import them. In our _limited_ testing, what we have observed is that if you `terraform apply` your current configuration, then upgrade this `terraform-aws-s3-bucket` version and AWS provider version without changing anything else, and the run `terraform apply` again, the created resources will take over for the old settings without the need for importing them. Of course, this probably means the old settings will be deleted and re-created, and you will need to decide if that is acceptable. 
 
 The [officially recommended way](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/version-4-upgrade#s3-bucket-refactor) to upgrade is to import the new resources. The easiest way we have found to do that is as follows:
 
@@ -31,7 +31,12 @@ You can ignore those warnings. In the "plan" section, you will get notifications
 ...
 ```
 
-- Note the full names of all the resources that will be created, and import them, using the identifier of your bucket, which in this example is `eg-my-bucket`. So....
+- Note the full "addresses" of all the resources that will be created, and import them. You might be able to use the following command to extract the addresses for convenience:
+```
+terraform plan | grep 'will be created' | cut -f4 -d' '
+```
+
+Then, for each resource, import it. For most resources (the only exception we are aware of at the moment is for canned ACLs), the identifier of the resource to be imported in the ID (a.k.a. name) of the S3 bucket. In our example this is `eg-my-bucket`. So....
 
 ```
 $ terraform import 'module.s3_bucket.aws_s3_bucket_accelerate_configuration.default[0]' 'eg-my-bucket'
@@ -43,7 +48,19 @@ module.s3_bucket.aws_s3_bucket_accelerate_configuration.default[0]: Refreshing s
 Import successful!
 ```
 
-Repeat for each imported resource. Note that the ID might not always be just the bucket name. For example, if you set an `acl` by name, then the name of the `acl` is part of the identifier. If you used "private" (which is very common), then the import would look like this:
+Repeat for each imported resource. If you set an `acl` by name, then the name of the `acl` is part of the identifier. For example, if you set the "private" ACL (which is very common), then the plan would look something like this:
+
+```
+  # module.s3_bucket.aws_s3_bucket_acl.default[0] will be created
+  + resource "aws_s3_bucket_acl" "default" {
+      + acl    = "private"
+      + bucket = "eg-my-bucket"
+      + id     = (known after apply)
+```
+
+
+
+and the import would look like this:
 
 ```
 $ terraform import 'module.s3_bucket.aws_s3_bucket_acl.default[0]' 'eg-my-bucket,private'
