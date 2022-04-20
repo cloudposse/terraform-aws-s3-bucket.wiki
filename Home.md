@@ -1,1 +1,1 @@
-- [Instructions:](https://github.com/cloudposse/terraform-aws-s3-bucket/wiki/Upgrading-to-v0.48.0-and-AWS-provider-version-4.x) Upgrading from module v0.47.0 or earlier and AWS Provider version 3.x to module v0.48.0 or later and AWS Provider 4.x
+- [Instructions:](https://github.com/cloudposse/terraform-aws-s3-bucket/wiki/Upgrading-to-v2.0) Upgrading to module version 2.0 from module v0.47.1 or earlier or v1.x and AWS Provider version 3.x to module v2.0 or later and AWS Provider 4.9.0 or later
