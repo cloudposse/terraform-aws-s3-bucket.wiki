@@ -1,3 +1,9 @@
+## Superseded
+
+This note, while mostly still accurate, is nevertheless outdated. You should [upgrade to v2.0](https://github.com/cloudposse/terraform-aws-s3-bucket/wiki/Upgrading-to-v2.0) instead.
+
+## Original article
+
 With the 0.48.0 release of `terraform-aws-s3-bucket`, we drop support for AWS provider version 3.x and require version 4.x (they are incompatible or we would support both a the same time). We also drop support for Terraform versions before 1.0.0. 
 
 Full documentation of the changes made and actions needed to upgrade from AWS Provider v3 to v4 are [here](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/guides/version-4-upgrade#s3-bucket-refactor). We summarize briefly here.
