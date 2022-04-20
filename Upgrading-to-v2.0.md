@@ -1,11 +1,11 @@
 ### Historical note
 
-Version 2.0 of `terraform-aws-s3-bucket` is the same as v0.48.0 except for the addition of 2 small bug fixes (see [#147](https://github.com/cloudposse/terraform-aws-s3-bucket/pull/147)). It is intended to help people and automated systems upgrade using [production Semantic Versioning](https://semver.org/#spec-item-5) conventions. Specifically, v2.0 introduces breaking changes with respect to v1.0 (or v0.47.1). Fortunately, with the release of AWS provider v4.9.0, the breaking changes are limited to dropping support for the v3 provider and for Terraform prior to version 1.0.0.
+Version 2.0 of `terraform-aws-s3-bucket` is the same as v0.49.0 except for the addition of 2 small bug fixes (see [#147](https://github.com/cloudposse/terraform-aws-s3-bucket/pull/147)). It is intended to help people and automated systems upgrade using [production Semantic Versioning](https://semver.org/#spec-item-5) conventions. Specifically, v2.0 introduces breaking changes with respect to v1.0 (or v0.47.1). Fortunately, with the release of AWS provider v4.9.0, the breaking changes are limited to dropping support for the v3 provider and for Terraform prior to version 1.0.0.
 
 This document is an update to [Upgrading to v0.48.0 and AWS provider version 4.x](https://github.com/cloudposse/terraform-aws-s3-bucket/wiki/Upgrading-to-v0.48.0-and-AWS-provider-version-4.x). Notable changes:
 - Minimum AWS provider version is now 4.9.0, in part due to [provider issue #23884](https://github.com/hashicorp/terraform-provider-aws/issues/23884), but mostly due to [breaking changes](https://registry.terraform.io/providers/hashicorp/aws/4.9.0/docs/guides/version-4-upgrade#s3-bucket-refactor) introduced in 4.0.0 that were [undone in 4.9.0](https://registry.terraform.io/providers/hashicorp/aws/4.9.0/docs/guides/version-4-upgrade#changes-to-s3-bucket-drift-detection). See [this discussion](https://github.com/hashicorp/terraform-provider-aws/issues/23106) for more context.
 - With the release of AWS provider version 4.9.0, it is no longer a requirement to import the new resources, and the upgrade instructions note that. References to upgrade instructions now point to the v4.9.0 version instructions, not the 4.0.0 version.
-- This version of the module is referred to as 2.0.0 instead of 0.48.0
+- This version of the module is referred to as 2.0.0 instead of 0.49.0 or 0.49.1
 - The pre-upgrade version of this module includes v1.x as well as v0.47.1 or earlier
 
 
